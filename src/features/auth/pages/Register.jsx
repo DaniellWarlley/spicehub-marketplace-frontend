@@ -1,9 +1,10 @@
 import styled, { keyframes } from "styled-components"
-import Input from "../components/Input"
+import Input from "../../../shared/components/Input"
 import { MdLockOutline, MdOutlineEmail, MdOutlinePerson2 } from "react-icons/md"
 import { useNavigate } from "react-router-dom"
 import useCad from "../hooks/useCad"
 import Loading from "../../../shared/components/Loading"
+import Button from "../../../shared/components/Button"
 
 const aparecer = keyframes`
     from {
@@ -49,26 +50,7 @@ const ButtonContainer = styled.div`
     flex-direction: column;
     align-items: center;
 `
-const Button = styled.button`
-    padding: 5px;
-    margin-top: 5px;
-    margin-bottom: 1%;
 
-    height: 40px;
-    width: 100%;
-
-    background-color: #733521;
-    color: #FFFAF3;
-    border-radius: 2px;
-    border: 0;
-    cursor: pointer;
-
-    transition: all ease 0.3s;
-
-    &:hover {
-        background-color: #602e1d;
-    }
-`
 export default function Register(){
     const navigate = useNavigate()
     const { register, onSubmit, handleSubmit, errors, isSubmitting } = useCad()

@@ -5,9 +5,9 @@ const useAuthStore = create((set) => ({
     expiresAt: null,
     user: null,
 
-    setSession: ({ acessToken, expiresAt, user }) => {
+    setSession: ({ accessToken, expiresAt, user }) => {
         set({
-            acessToken,
+            accessToken,
             expiresAt,
             user
         })
@@ -15,7 +15,7 @@ const useAuthStore = create((set) => ({
 
     clearSession: () => {
         set({
-            acessToken: null,
+            accessToken: null,
             expiresAt: null,
             user: null,
         })

@@ -1,5 +1,5 @@
 import apiFetch from "../../../shared/api/apiFetch"
-import getCookie from "../utils/getCookie.js"
+import getCookie from "../../../shared/utils/getCookie"
 
 const authService = {
     register: async (data) => {
@@ -70,5 +70,4 @@ const authService = {
     }
 }
 
-authService.refresh()
 export default authService

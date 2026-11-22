@@ -4,13 +4,14 @@ import styled from "styled-components"
 const SearchBarContainer = styled.div`
     padding: 5px;
 
-    height: 25px;
-    width: 300px;
+    width: 100%;
+    height: 35px;
 
     display: flex;
     align-items: center;
     
     border: 2px solid #F4EBDD;
+    box-sizing: border-box;
     border-radius: 2px;
     gap: 5px;
 

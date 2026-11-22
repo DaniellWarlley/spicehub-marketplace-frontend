@@ -1,4 +1,5 @@
 import styled from "styled-components"
+import Button from "../../../shared/components/Button"
 
 const Img = styled.img`
     width: 100%;
@@ -19,26 +20,6 @@ const ProdutoContainer = styled.div`
     }
 `
 
-const Button = styled.button`
-    padding: 5px;
-    margin-top: 5px;
-    margin-bottom: 1%;
-
-    height: 40px;
-    width: 100%;
-
-    background-color: #733521;
-    color: #FFFAF3;
-    border-radius: 2px;
-    border: 0;
-    cursor: pointer;
-
-    transition: all ease 0.3s;
-
-    &:hover {
-        background-color: #602e1d;
-    }
-`
 export default function Produto(){
     return(
         <ProdutoContainer>

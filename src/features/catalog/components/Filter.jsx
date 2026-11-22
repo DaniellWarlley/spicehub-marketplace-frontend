@@ -1,16 +1,17 @@
 import styled from "styled-components"
 
-const Button = styled.button`
+const StyledButton = styled.button`
     padding: 5px;
     margin-top: 5px;
     margin-right: 5px;
+    margin-bottom: 1%;
 
     height: 35px;
 
-    background-color: ${(props) => props.$selected ? '#733521' : 'transparent'};
-    color: ${(props) => props.$selected ? '#FFFAF3' : '#733521'};
-    border: ${(props) => props.$selected ? '0' : '1px solid #733521'};
-    border-radius: 2px;
+    background-color: ${(props) => props.$variant ? 'transparent' : '#733521'};
+    color: ${(props) => props.$variant ? '#733521' : '#FFFAF3'};
+    border: ${(props) => props.$variant ? '1px solid #733521' : '0'};
+    border-radius: 3px;
     cursor: pointer;
 
     transition: all ease 0.3s;
@@ -21,10 +22,10 @@ const Button = styled.button`
     }
 `
 
-export default function Filter({ text, selected }){
+export default function Filter({ text, variant }){
     return(
         <>
-            <Button $selected={selected}>{text}</Button>
+            <StyledButton $variant={!variant}>{text}</StyledButton>
         </>
     )
 }

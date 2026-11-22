@@ -3,6 +3,7 @@ import SearchBar from "../../shared/components/SearchBar"
 import { MdOutlineLocalGroceryStore, MdOutlinePerson2 } from "react-icons/md"
 import Produto from "./components/Produto"
 import Filter from "./components/Filter"
+import useCatalogQuery from './hooks/useCatalogQuery.js'
 
 const Main = styled.main`
     height: 100vh;
@@ -95,6 +96,8 @@ const Container = styled.div`
     width: 100%;
 `
 const Text = styled.div`
+    font-size: 0.9em;
+
     h1 {
         color: #733521;
     }
@@ -112,7 +115,8 @@ const ProdutoContainer = styled.div`
 
     gap: 10px;
 `
-export default function Catalog() {
+export default function CatalogPage() {
+    const { data } = useCatalogQuery()
     return (
         <Main>
             <Header>
@@ -135,11 +139,10 @@ export default function Catalog() {
                     <h1>Nossos produtos</h1>
                     <p>Encontre os sabores que combinam com você.</p>
                     <FilterContainer>
-                        <Filter text="Todos" selected={true}/>
-                        <Filter text="Temperos"/>
-                        <Filter text="Chás"/>
-                        <Filter text="Ervas"/>
-                        <Filter text="Produtos agricolar"/>
+                        <Filter text="Todos" variant={true}/>
+                        {data?.map((category, index) => (
+                            <Filter text={category?.name} key={index}/>
+                        ))}
                     </FilterContainer>
                 </Text>
                 <ProdutoContainer>

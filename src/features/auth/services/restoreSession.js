@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom"
 let pendingRequest = null
 
 export default function restoreSession() {
-    const navigate = useNavigate()
     if (pendingRequest) {
         return pendingRequest
     }
@@ -14,7 +13,6 @@ export default function restoreSession() {
         .then((session) => {
             useAuthStore.getState().setSession(session)
 
-            navigate('/catalogo')
             return true
         })
         .catch((error) => {

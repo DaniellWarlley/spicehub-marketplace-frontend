@@ -1,31 +1,40 @@
-export default async function apiFetch( endPoint, { method = 'GET', headers = {}, body } = {} ) {
-    try {
-        const response = await fetch(`http://localhost:8080/${endPoint}`, {
-            method,
-            headers: {
-                "Content-Type": "application/json",
-                ...headers,
-            },
-            credentials: "include",
-            ...(body && method !== 'GET' && {
-                body: JSON.stringify(body)
-            })
-        })
+import useAuthStore from "../../features/auth/store/useAuthStore"
 
-        if (!response.ok) {
-            const error = new Error('Erro na requisição')
-            error.status = response.status
-            error.body = await response.json().catch(() => null)
-            
-            throw error
-        }
+export default async function apiFetch(
+    endPoint,
+    {
+        method = "GET",
+        headers = {},
+        body,
+        authenticated = false,
+    } = {}
+) {
+    const accessToken = useAuthStore.getState().accessToken
 
-        if (response.status === 204) {
-            return null
-        }
+    const response = await fetch(`http://localhost:8080/${endPoint}`, {
+        method,
+        headers: {
+            "Content-Type": "application/json",
+            ...(authenticated && accessToken && {
+                Authorization: `Bearer ${accessToken}`,
+            }),
+            ...headers,
+        },
+        credentials: "include",
+        ...(body !== undefined && method !== "GET" && {
+            body: JSON.stringify(body),
+        }),
+    })
 
-        return response.json()
-    } catch (err) {
-        throw err
+    if (!response.ok) {
+        const error = new Error("Erro na requisição")
+        error.status = response.status
+        error.body = await response.json().catch(() => null)
+
+        throw error
     }
+
+    const text = await response.text()
+
+    return text ? JSON.parse(text) : null
 }

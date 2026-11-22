@@ -4,7 +4,8 @@ import Login from "../../../features/auth/pages/Login"
 import Register from "../../../features/auth/pages/Register"
 import EmailVerify from "../../../features/auth/pages/EmailVerify"
 import ResetPassword from "../../../features/auth/pages/ResetPassword"
-import Catalog from "../../../features/catalog/Catalog"
+import CatalogPage from "../../../features/catalog/CatalogPage"
+import CatalogManagement from "../../../features/catalogManagement/CatalogManegement"
 
 export const router = createBrowserRouter([
     {
@@ -31,6 +32,10 @@ export const router = createBrowserRouter([
     },
     {
         path: '/catalogo',
-        element: <Catalog/>
+        element: <CatalogPage/>,
+    },
+    {
+        path: '/adimin/gerenciarCatalogo',
+        element: <CatalogManagement/>
     }
 ])

@@ -1,8 +1,6 @@
 import styled from "styled-components"
 
 const InputContainer = styled.div`
-    margin-top: 10px;
-
     label{
         color: #733521;
     }
@@ -13,8 +11,6 @@ const InputContainer = styled.div`
     }
 `
 const InputWrapper = styled.div`
-    padding: 5px;
-
     height: 30px;
 
     display: flex;
@@ -25,6 +21,8 @@ const InputWrapper = styled.div`
     gap: 5px;
 
     input{
+        margin: 5px;
+
         width: 100%; 
 
         background-color: transparent;
@@ -38,7 +36,7 @@ const InputWrapper = styled.div`
     }
 `
 
-export default function Input({ label, type, placeholder, icon: Icon, name, register, errors }){
+export default function Input({ label, type, placeholder, icon: Icon, name, register, errors}){
     return(
         <InputContainer>
             <label htmlFor={name}>{label}</label>

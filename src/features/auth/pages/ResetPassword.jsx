@@ -1,10 +1,11 @@
 import styled, { keyframes } from "styled-components"
 import { MdLockOutline, MdOutlineEmail } from "react-icons/md"
-import Input from "../components/Input"
+import Input from "../../../shared/components/Input"
 import OtpInput from "../components/OtpInput"
 import usePassReset from "../hooks/usePassReset"
 import { Controller } from "react-hook-form"
 import { useNavigate } from "react-router-dom"
+import Button from "../../../shared/components/Button"
 
 const aparecer = keyframes`
     from {
@@ -50,26 +51,7 @@ const ButtonContainer = styled.div`
     flex-direction: column;
     align-items: center;
 `
-const Button = styled.button`
-    padding: 5px;
-    margin-top: 5px;
-    margin-bottom: 1%;
 
-    height: 40px;
-    width: 100%;
-
-    background-color: #733521;
-    color: #FFFAF3;
-    border-radius: 2px;
-    border: 0;
-    cursor: pointer;
-
-    transition: all ease 0.3s;
-
-    &:hover {
-        background-color: #602e1d;
-    }
-`
 export default function ResetPassword(){
     const { register, errors, control, handleStepSubmit, step } = usePassReset()
     const navigate = useNavigate()

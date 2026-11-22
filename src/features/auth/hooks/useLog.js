@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { loginSchema } from "../schemas/authSchema"
 import authService from "../services/authService"
 import useAuthStore from "../store/useAuthStore"
+import { useNavigate } from "react-router-dom"
 
 export default function useLog(){
     const { register, formState, handleSubmit, setError, getValues } = useForm({
@@ -14,12 +15,12 @@ export default function useLog(){
     })
     
     const setSession = useAuthStore((state) => state.setSession)
-
+    const navigate = useNavigate()
     const onSubmit = async (data) => {
         try{
             const res = await authService.login(data)
             setSession(res)
-            await authService.refresh()
+            navigate('/catalogo')
         }catch(err){
             if (err.status == 401 || err.status == 400){
                 setError('email', {
