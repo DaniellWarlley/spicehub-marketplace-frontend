@@ -3,7 +3,8 @@ import SearchBar from "../../../shared/components/SearchBar"
 import Button from "../../../shared/components/Button"
 import { MdOutlineEdit, MdDeleteOutline  } from "react-icons/md"
 import CategoriesModal from "./CategoriesModal"
-import useCatalogQuery from "../../catalog/hooks/useCatalogQuery"
+import useCategoryQuery from "../../catalog/hooks/useCategoryQuery"
+import useDeactivateCategory from "../hooks/useDeactivateCategory"
 
 const Container = styled.div`
     padding: 10px;
@@ -18,6 +19,8 @@ const Container = styled.div`
 
 `
 const Text = styled.div`
+    margin-bottom: 5px;
+    
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -42,13 +45,16 @@ const Th = styled.th`
     text-align: left;
 
     &:nth-child(1) {
-        width: 50%;
+        width: 40%;
     }
     &:nth-child(2) {
-        width: 25%;
+        width: 20%;
     }
     &:nth-child(3) {
-        width: 25%;
+        width: 20%;
+    }
+    &:nth-child(4) {
+        width: 20%;
     }
 `
 const Tbody = styled.tbody`
@@ -63,7 +69,9 @@ const Td = styled.td`
     color: #AA6B47;
 `
 export default function Categories(){
-    const { data } = useCatalogQuery()
+    const { data } = useCategoryQuery()
+    const { mutate } = useDeactivateCategory()
+
     return (
         <Container>
             <Text>
@@ -76,15 +84,17 @@ export default function Categories(){
                     <tr>
                         <Th>Nome</Th>
                         <Th>Produtos</Th>
+                        <Th>Status</Th>
                         <Th>Ações</Th>
                     </tr>
                 </Thead>
                 <Tbody>
                     {data?.map((category) => (
-                        <tr key={category?._id}>
-                            <td>{category.name}</td>
+                        <tr key={category.id}>
+                            <Td>{category.name}</Td>
                             <Td>0</Td>
-                            <Td><MdOutlineEdit size={20}/> <MdDeleteOutline size={20}/></Td>
+                            <Td>{category.active ? 'Ativa' : 'Desativada'}</Td>
+                            <Td><MdOutlineEdit size={20}/> <MdDeleteOutline size={20} onClick={() => mutate(category.id)}/></Td>
                         </tr>
                     ))}
                 </Tbody>

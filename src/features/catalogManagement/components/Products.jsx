@@ -2,6 +2,11 @@ import styled from "styled-components"
 import SearchBar from "../../../shared/components/SearchBar"
 import Button from "../../../shared/components/Button"
 import { MdOutlineEdit, MdDeleteOutline } from "react-icons/md"
+import ProductsModal from "./ProductsModal"
+import useProductQuery from "../../catalog/hooks/useProductQuery"
+import { useState } from "react"
+import useCategoryQuery from "../../catalog/hooks/useCategoryQuery"
+import useArchiveProduct from "../hooks/useArchiveProduct"
 
 const Container = styled.div`
     padding: 10px;
@@ -16,6 +21,8 @@ const Container = styled.div`
 
 `
 const Text = styled.div`
+    margin-bottom: 5px;
+    
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -64,11 +71,18 @@ const Td = styled.td`
     color: #AA6B47;
 `
 export default function Products() {
+    const [page, setPage] = useState(0)
+    const {data, isFetching} = useProductQuery(page)
+    const {data: categories} = useCategoryQuery()
+    const {mutate} = useArchiveProduct()
+    if(data){
+        console.log(categories)
+    }
     return (
         <Container>
             <Text>
                 <h1>Produtos</h1>
-                <Button>+ NOVO PRODUTO</Button>
+                <ProductsModal/>
             </Text>
             <SearchBar />
             <Table>
@@ -76,17 +90,19 @@ export default function Products() {
                     <tr>
                         <Th>Produto</Th>
                         <Th>Categoria</Th>
-                        <Th>Disponibilidade</Th>
+                        <Th>Status</Th>
                         <Th>Ações</Th>
                     </tr>
                 </Thead>
                 <Tbody>
-                    <tr>
-                        <Td>Canela em pau</Td>
-                        <Td>Tempero</Td>
-                        <Td><span>Disponivel</span></Td>
-                        <Td><MdOutlineEdit size={20}/> <MdDeleteOutline size={20}/></Td>
-                    </tr>
+                    {data?.content.map((product) => (
+                        <tr key={product.id}>
+                            <Td>{product.name}</Td>
+                            <Td>{categories?.find((category) => category.id == product.categoryId).name}</Td>
+                            <Td><span>{product.status}</span></Td>
+                            <Td><MdOutlineEdit size={20}/> <MdDeleteOutline size={20} onClick={() => mutate(product.id)}/></Td>
+                        </tr>
+                    ))}
                 </Tbody>
             </Table>
         </Container>

@@ -3,7 +3,6 @@ import styled from "styled-components"
 const StyledButton = styled.button`
     padding: 5px;
     margin-top: 5px;
-    margin-bottom: 1%;
 
     height: 35px;
     width: 100%;
@@ -20,14 +19,31 @@ const StyledButton = styled.button`
         background-color: #602e1d;
         color: #FFFAF3;
     }
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+        filter: brightness(0.9);
+    }
 `
 
-export default function Button({ children, onClick, variant, type}){
-    return(
-        <>
-            <StyledButton onClick={onClick} $variant={variant} type={type}>
-                {children}
-            </StyledButton>
-        </>
+export default function Button({
+    children,
+    onClick,
+    variant,
+    type,
+    disabled = false
+}) {
+    return (
+        <StyledButton
+            onClick={onClick}
+            $variant={variant}
+            type={type}
+            disabled={disabled}
+        >
+            {children}
+        </StyledButton>
     )
 }

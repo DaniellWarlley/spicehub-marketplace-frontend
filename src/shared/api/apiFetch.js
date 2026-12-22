@@ -10,11 +10,14 @@ export default async function apiFetch(
     } = {}
 ) {
     const accessToken = useAuthStore.getState().accessToken
+    const isFormData = body instanceof FormData
 
     const response = await fetch(`http://localhost:8080/${endPoint}`, {
         method,
         headers: {
-            "Content-Type": "application/json",
+            ...(!isFormData && body !==  undefined && {
+                "Content-Type": "application/json",
+            }),
             ...(authenticated && accessToken && {
                 Authorization: `Bearer ${accessToken}`,
             }),
@@ -22,7 +25,7 @@ export default async function apiFetch(
         },
         credentials: "include",
         ...(body !== undefined && method !== "GET" && {
-            body: JSON.stringify(body),
+            body: isFormData ? body : JSON.stringify(body)
         }),
     })
 

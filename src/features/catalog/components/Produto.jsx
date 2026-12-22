@@ -1,11 +1,7 @@
 import styled from "styled-components"
 import Button from "../../../shared/components/Button"
+import ProductImg from "../../../shared/components/ProductImg"
 
-const Img = styled.img`
-    width: 100%;
-
-    border-radius: 5px;
-`
 const ProdutoContainer = styled.div`
     padding: 5px;
 
@@ -20,14 +16,15 @@ const ProdutoContainer = styled.div`
     }
 `
 
-export default function Produto(){
+export default function Produto({ categoryName, name, productId, hasImage, minPrice }){
     return(
         <ProdutoContainer>
-            <Img src="/images/canela.png" alt="" />
+            <ProductImg productId={productId} hasImage={hasImage}/>
+
             <div>
-                <p>Temperos</p>
-                <h4>Canela em pau</h4>
-                <p>A partir de <span>R$ 8,90</span></p>
+                <p>{categoryName}</p>
+                <h4>{name}</h4>
+                <p>A partir de <span>R$ {minPrice}</span></p>
             </div>
             <Button>COMPRAR</Button>
         </ProdutoContainer>

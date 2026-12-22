@@ -3,7 +3,8 @@ import SearchBar from "../../shared/components/SearchBar"
 import { MdOutlineLocalGroceryStore, MdOutlinePerson2 } from "react-icons/md"
 import Produto from "./components/Produto"
 import Filter from "./components/Filter"
-import useCatalogQuery from './hooks/useCatalogQuery.js'
+import useCategoryQuery from "./hooks/useCategoryQuery"
+import useProductQuery from "./hooks/useProductQuery"
 
 const Main = styled.main`
     height: 100vh;
@@ -90,6 +91,9 @@ const AccountButton = styled.button`
         font-size: 16px;
     }
 `
+const SerachBarContainer = styled.div`
+    width: 320px;
+`
 const Container = styled.div`
     padding: 2%;
     box-sizing: border-box;
@@ -116,12 +120,18 @@ const ProdutoContainer = styled.div`
     gap: 10px;
 `
 export default function CatalogPage() {
-    const { data } = useCatalogQuery()
+    const { data } = useCategoryQuery()
+    const { data: products} = useProductQuery()
+    if(products){
+        console.log(products)
+    }
     return (
         <Main>
             <Header>
                 <Img src="/images/logo.png" alt="logo" />
-                <SearchBar />
+                <SerachBarContainer>
+                    <SearchBar />
+                </SerachBarContainer>
                 <HeaderActions>
                     <CartButton type="button" aria-label="Abrir carrinho">
                         <MdOutlineLocalGroceryStore />
@@ -140,19 +150,23 @@ export default function CatalogPage() {
                     <p>Encontre os sabores que combinam com você.</p>
                     <FilterContainer>
                         <Filter text="Todos" variant={true}/>
-                        {data?.map((category, index) => (
-                            <Filter text={category?.name} key={index}/>
-                        ))}
+                        {data?.map((category) => { return category.active && (
+                            <Filter text={category?.name} key={category.id}/>
+                        )})}
                     </FilterContainer>
                 </Text>
                 <ProdutoContainer>
-                    <Produto/>
-                    <Produto/>
-                    <Produto/>
-                    <Produto/>
-                    <Produto/>
+                    {products?.content.map((product) => (
+                        <Produto 
+                            productId={product.id}
+                            key={product.id} 
+                            categoryName={data?.find((category) => category.id == product.categoryId).name} 
+                            name={product.name}
+                            hasImage={product.hasImage}
+                            minPrice={product.minPrice}
+                        />
+                    ))}
                 </ProdutoContainer>      
-                
             </Container>   
         </Main>
     )

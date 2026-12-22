@@ -11,6 +11,7 @@ const InputContainer = styled.div`
     }
 `
 const InputWrapper = styled.div`
+    padding: 3px;
     height: 30px;
 
     display: flex;

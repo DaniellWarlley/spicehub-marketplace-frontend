@@ -1,9 +1,12 @@
-import { useState } from "react"
 import Button from "../../../shared/components/Button"
 import Input from '../../../shared/components/Input'
 import { styled } from 'styled-components'
 import useCategoryForm from '../hooks/useCategoryForm'
+import Loading from '../../../shared/components/Loading.jsx'
 
+const ButtonContainer = styled.div`
+    width: 30%;
+`
 const Overlay = styled.div`
     position: fixed;
     inset: 0;
@@ -23,6 +26,8 @@ const Overlay = styled.div`
     z-index: 9999;
 `
 const Form = styled.form`
+    position: relative;
+
     padding: 10px;
 
     display: flex;
@@ -50,16 +55,20 @@ const ButtonsContainer = styled.div`
 `
 
 export default function CategoriesModal(){
-    const [ isOpen, setIsOpen ] = useState(false)
-    const { register, errors, handleSubmit, onSubmit } = useCategoryForm()
+    const { register, errors, handleSubmit, onSubmit, isPending, isOpen, handleOpen, handleClose } = useCategoryForm()
 
     return(
         <>
-            <Button onClick={() => { setIsOpen(current => !current) }} type="button">+ NOVA CATEGORIA</Button>
+            <ButtonContainer>
+                <Button onClick={handleOpen} type="button">+ NOVA CATEGORIA</Button>
+            </ButtonContainer>
 
             { isOpen && (
-                <Overlay>
+                <Overlay>            
                     <Form onSubmit={handleSubmit(onSubmit)}>
+                        {isPending && (
+                            <Loading/>
+                        )}
                         <Text>
                             <h1>Criar Categoria</h1>
                             <p>Cadastre uma nova categoria para organizar os produtos.</p>
@@ -68,8 +77,8 @@ export default function CategoriesModal(){
                         <Input placeholder="Ex: Temperos, ervas, ..." label="Nome da categoria" register={register} name='name' errors={errors.name?.message}/>
 
                         <ButtonsContainer>
-                            <Button variant={true} onClick={() => { setIsOpen(current => !current) }} type="button">Cancelar</Button>
-                            <Button type="submit">Criar categoria</Button>
+                            <Button variant={true} onClick={handleClose} type="button">Cancelar</Button>
+                            <Button type="submit" disabled={isPending}>Criar categoria</Button>
                         </ButtonsContainer>
                     </Form>
                 </Overlay>
